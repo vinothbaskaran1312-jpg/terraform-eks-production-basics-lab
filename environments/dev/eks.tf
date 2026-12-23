@@ -2,8 +2,8 @@ module "eks" {
   source  = "terraform-aws-modules/eks/aws"
   version = "~> 20.0"
 
-  cluster_name    = "eks-prod-basic"
-  cluster_version = "1.34"
+  cluster_name    = var.cluster_name
+  cluster_version = var.cluster_version
 
   cluster_endpoint_public_access = true
 
@@ -44,18 +44,18 @@ module "eks" {
       name                     = "default"
       iam_role_use_name_prefix = false
       ami_type                 = "AL2023_x86_64_STANDARD"
-      instance_types           = ["t3.small"]
+      instance_types           = var.instance_types
       capacity_type            = "ON_DEMAND"
 
-      min_size     = 1
-      max_size     = 2
-      desired_size = 1
+      min_size     = var.min_size
+      max_size     = var.max_size
+      desired_size = var.desired_size
 
       subnet_ids = module.vpc.private_subnets
     }
   }
 
   tags = {
-    Name = "eks-production-basics"
+    Name = "${var.project_name}-${var.environment}"
   }
 }
