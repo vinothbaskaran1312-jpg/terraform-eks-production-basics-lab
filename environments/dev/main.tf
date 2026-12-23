@@ -11,23 +11,14 @@ module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "~> 5.0"
 
-  name = "eks-production-basics-vpc"
-  cidr = "10.80.0.0/16"
+  name = "${var.project_name}-${var.environment}-vpc"
+  cidr = var.vpc_cidr
+  azs  = var.azs
 
-  azs = [
-    "ap-south-1a",
-    "ap-south-1b",
-  ]
+  public_subnets = var.public_subnets
 
-  public_subnets = [
-    "10.80.1.0/24",
-    "10.80.2.0/24",
-  ]
+  private_subnets = var.private_subnets
 
-  private_subnets = [
-    "10.80.11.0/24",
-    "10.80.12.0/24",
-  ]
 
   enable_nat_gateway = true
   single_nat_gateway = true
@@ -44,6 +35,6 @@ module "vpc" {
   }
 
   tags = {
-    Name = "eks-production-basics-vpc"
+    Name = "${var.project_name}-${var.environment}-vpc"
   }
 }
