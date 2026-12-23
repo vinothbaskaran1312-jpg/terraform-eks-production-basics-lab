@@ -1,0 +1,10 @@
+aws_region      = "ap-south-1"
+environment     = "dev"
+project_name    = "terraform-eks-production-basics"
+cluster_name    = "eks-prod-basic"
+cluster_version = "1.34"
+vpc_cidr        = "10.80.0.0/16"
+instance_types  = ["t3.small"]
+min_size        = 1
+max_size        = 2
+desired_size    = 1
